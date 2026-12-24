@@ -129,7 +129,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .stat-sub{font-size:11px;color:var(--muted)}
 
 /* 75% Glucose History + 25% Quick Overview Grid */
-.content-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
 .card{padding:19px}
 .content-grid .card{margin-bottom:0}
 .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
@@ -141,8 +141,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 
 /* Sequential bars + High-Contrast Type Labels + Year Bracket Banner */
 .chart-scroll{width:100%;max-width:100%;overflow-x:auto;padding-bottom:6px}
-.chart-inner{display:inline-flex;flex-direction:column;min-width:100%}
-.chart{height:235px;display:flex;align-items:flex-end;justify-content:flex-start;gap:12px;padding:24px 8px 6px;border-bottom:1px solid var(--line)}
+.chart-inner{display:flex;flex-direction:column;width:max-content;min-width:100%}
+.chart{height:255px;display:flex;align-items:flex-end;justify-content:flex-start;gap:12px;padding:24px 8px 6px;border-bottom:1px solid var(--line);width:max-content;min-width:100%}
 .bar-wrap{flex:0 0 58px;width:58px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
 .bar-val{font-size:11.5px;font-weight:800;line-height:1.1}
 .bar-tag{font-size:10px;font-weight:900;padding:2px 7px;border-radius:6px;background:var(--teal-soft);border:1px solid var(--teal);color:var(--ink);text-transform:uppercase;letter-spacing:.35px}
@@ -348,9 +348,7 @@ tr:hover td{background:var(--hover-row)}
 
 /* dashboard layout */
 .content-grid{align-items:stretch}
-.content-grid>.card:nth-child(2){display:flex;flex-direction:column;contain:size;min-height:0}
-.content-grid>.card:nth-child(2) .quick-list{flex:1;min-height:0;overflow-y:auto;padding-right:2px}
-@media(max-width:1120px){.content-grid>.card:nth-child(2){contain:none}.content-grid>.card:nth-child(2) .quick-list{overflow:visible}}
+
 /* ===== v3: compact top row, calorie circle, profile, exercise/upload helpers, mobile drawer ===== */
 .top-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.5fr);gap:12px;margin-bottom:12px;align-items:stretch}
 #stats{display:contents}
@@ -414,6 +412,32 @@ tr:hover td{background:var(--hover-row)}
 }
 @media(max-width:520px){.cc-body{flex-direction:column;align-items:stretch}.cc-ring{margin:0 auto}.stat.compact .stat-value{font-size:22px}}
 
+
+/* Movement tracker */
+.movement-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn-movement{background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;border:1px solid #0d9488}
+.movement-summary{display:grid;gap:10px;margin:0 0 14px}
+.movement-day{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px 15px;box-shadow:var(--shadow)}
+.movement-day-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.movement-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.movement-metric{background:var(--panel-alt);border:1px solid var(--line);border-radius:11px;padding:9px;min-width:0}
+.movement-metric b{display:block;font-size:17px;line-height:1.2}.movement-metric small{font-size:10px;color:var(--muted)}
+.movement-session-list{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;display:grid;gap:7px}
+.movement-session{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px}
+.movement-session .muted{color:var(--muted)}
+.mt-modal{width:min(620px,100%)}
+.mt-hero{background:linear-gradient(135deg,var(--teal-soft),var(--panel-alt));border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;margin:12px 0}
+.mt-steps{font-size:42px;line-height:1.1;font-weight:850;letter-spacing:-1px;color:var(--teal)}
+.mt-live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.mt-live-grid>div{background:var(--panel-alt);border:1px solid var(--line);border-radius:11px;padding:10px;text-align:center}
+.mt-live-grid b{display:block;font-size:17px}.mt-live-grid small{font-size:10px;color:var(--muted)}
+.mt-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.mt-status{font-size:12px;color:var(--muted);padding:8px 10px;background:var(--panel-alt);border-radius:9px}
+.mt-intervals{font-size:11px;color:var(--muted);margin-top:8px}
+.cc-target{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.cc-target input{width:105px;padding:5px 7px;border:1px solid var(--input-border);border-radius:8px;background:var(--input-bg);color:var(--ink)}
+@media(max-width:650px){.movement-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.movement-metrics .movement-metric:last-child{grid-column:1/-1}.mt-live-grid{grid-template-columns:repeat(2,1fr)}.mt-steps{font-size:36px}}
+
 </style>
 </head>
 <body>
@@ -475,7 +499,7 @@ tr:hover td{background:var(--hover-row)}
   </div>
   <div class="top-row"><div id="stats"></div><div class="card cal-card" id="calCard"></div></div>
 
-  <!-- 75% Glucose & HbA1c History + 25% Quick Overview -->
+  <!-- Full-width Glucose & HbA1c History -->
   <div class="content-grid">
     <div class="card">
       <div class="card-head">
@@ -506,10 +530,6 @@ tr:hover td{background:var(--hover-row)}
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-head"><div><h3>Quick overview</h3><p>Section summary & counts</p></div></div>
-      <div class="quick-list" id="overview"></div>
-    </div>
   </div>
 
   <div class="card"><div class="card-head"><div><h3>Recent activity</h3><p>Your latest saved health records across all sections</p></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Section</th><th>Entry</th><th>Details</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
@@ -536,7 +556,8 @@ tr:hover td{background:var(--hover-row)}
 
 <section class="page" id="page-exercise">
   <p class="section-intro">Log walking, resistance band exercises, treadmill, strength training, cycling, stretching and everyday movement (ICMR goal: ≥150 min/week aerobic + ≥2 days resistance training).</p>
-  <div class="toolbar"><p id="count-exercise">Exercise and activity history</p><button class="btn btn-primary" id="addExerciseBtn">＋ Add activity</button></div>
+  <div class="toolbar"><p id="count-exercise">Exercise and activity history</p><div class="movement-toolbar"><button class="btn btn-movement" type="button" id="trackMovementBtn">👣 Track Movement</button><button class="btn btn-primary" id="addExerciseBtn">＋ Add activity</button></div></div>
+  <div id="movementSummary" class="movement-summary"></div>
   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Activity</th><th>Duration</th><th>Details</th><th>kcal</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="rows-exercise"></tbody></table></div>
 </section>
 
@@ -692,6 +713,28 @@ tr:hover td{background:var(--hover-row)}
 </div>
 </div>
 
+
+<!-- Smart Pedometer / Movement Tracker -->
+<div class="modal-backdrop" id="movementBackdrop">
+  <div class="modal mt-modal">
+    <div class="modal-head"><h2>👣 Track Movement</h2><button class="close" type="button" id="mtClose">×</button></div>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label>Activity</label><select id="mtActivity"><option value="Walking">Walking</option><option value="Jogging">Jogging</option><option value="Running">Running</option><option value="Treadmill Walking">Treadmill Walking</option><option value="Treadmill Running">Treadmill Running</option></select></div>
+      <div class="field"><label>Tracking mode</label><select id="mtMode"><option value="step">Phone step counter (motion sensor)</option><option value="gps">Outdoor GPS + steps</option><option value="manual">Manual / treadmill entry</option></select></div>
+      <div class="field"><label>Stride length (metres)</label><input type="number" id="mtStride" min="0.3" max="1.5" step="0.01" placeholder="Auto from height"></div>
+      <div class="field"><label>Treadmill distance (km, optional)</label><input type="number" id="mtTreadmillDistance" min="0" step="0.01" placeholder="Enter after session"></div>
+    </div>
+    <div class="mt-hero"><div class="mt-steps" id="mtSteps">0</div><div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.6px;text-transform:uppercase">Steps</div>
+      <div class="mt-live-grid"><div><b id="mtDistance">0.00 km</b><small>Distance</small></div><div><b id="mtDuration">00:00</b><small>Active time</small></div><div><b id="mtSpeed">0.00 km/h</b><small>Average speed</small></div><div><b id="mtCalories">—</b><small>Estimated kcal</small></div><div><b id="mtCadence">0 /min</b><small>Step cadence</small></div><div><b id="mtInterval">—</b><small>15-min average</small></div></div>
+    </div>
+    <div class="field"><label>Manual step correction (used only if sensor unavailable or to correct final count)</label><input type="number" id="mtManualSteps" min="0" step="1" placeholder="Leave blank to use sensor count"></div>
+    <div class="mt-status" id="mtStatus">Choose an activity and press Start. Keep this screen open while tracking; background sensor access varies by phone/browser.</div>
+    <div class="mt-intervals" id="mtIntervals"></div>
+    <div class="mt-controls"><button type="button" class="btn btn-primary" id="mtStart">▶ Start</button><button type="button" class="btn btn-light" id="mtPause" disabled>Ⅱ Pause</button><button type="button" class="btn btn-light" id="mtResume" disabled>▶ Resume</button><button type="button" class="btn btn-movement" id="mtFinish" disabled>✓ Finish & Save</button><button type="button" class="btn btn-light" id="mtDiscard" disabled>Discard</button></div>
+    <div class="mt-status">Sensor note: motion permission is requested only after you press Start. Step count and calories are estimates. GPS is optional and may be inaccurate indoors.</div>
+  </div>
+</div>
+
 <!-- Entry Add/Edit Modal -->
 <div class="modal-backdrop" id="modalBackdrop">
 <div class="modal">
@@ -811,7 +854,8 @@ const labels={
   medications:'Medication / Prescription / Insulin / Supplements',
   labReports:'Medical Lab Reports',
   journal:'Health Journal & Notes',
-  profile:'Profile'
+  profile:'Profile',
+  movementSessions:'Movement Sessions'
 };
 
 // Lab Panels Ordered by Clinical Testing Frequency (Most Frequent First)
@@ -1175,7 +1219,7 @@ syncProfile();
 function loadDB(){
   try{
     const raw=JSON.parse(localStorage.getItem(STORE));
-    const base={diabetes:[],exercise:[],food:[],body:[],sleep:[],medications:[],labReports:[],journal:[],profile:[]};
+    const base={diabetes:[],exercise:[],food:[],body:[],sleep:[],medications:[],labReports:[],journal:[],profile:[],movementSessions:[]};
     if(!raw||typeof raw!=='object')return base;
     const merged={...base,...raw};
     if(Array.isArray(raw.medical)&&raw.medical.length){
@@ -1212,9 +1256,10 @@ function loadDB(){
         return {...r,panelId:pObj.id,panel:pObj.name,test:canonTest};
       });
     if(!Array.isArray(merged.profile))merged.profile=[];
+    if(!Array.isArray(merged.movementSessions))merged.movementSessions=[];
     return merged;
   }catch(e){
-    return {diabetes:[],exercise:[],food:[],body:[],sleep:[],medications:[],labReports:[],journal:[],profile:[]};
+    return {diabetes:[],exercise:[],food:[],body:[],sleep:[],medications:[],labReports:[],journal:[],profile:[],movementSessions:[]};
   }
 }
 function saveDB(){localStorage.setItem(STORE,JSON.stringify(db));}
@@ -1344,10 +1389,12 @@ function render(){setYears();renderDashboard();renderTables();renderLabReportsVi
 
 function renderDashboard(){
  const d=records('diabetes'),e=records('exercise'),f=records('food'),b=records('body'),s=records('sleep'),lr=records('labReports'),md=records('medications');
- const glucoseOnly=d.filter(x=>['FBS','PPBS','RBS','CGM'].includes(x.type)&&Number.isFinite(Number(x.value)));
- const chartPool=d.filter(x=>['FBS','PPBS','RBS','CGM','HbA1c'].includes(x.type)&&Number.isFinite(Number(x.value)));
+ const labGlucose=lr.filter(x=>String(x.result??'').trim()!==''&&Number.isFinite(Number(x.result))).map(x=>{const t=String(x.test||'').toLowerCase();const type=/post.?prandial|ppbs/.test(t)?'PPBS':/fasting.*glucose|\bfbs\b|\bfpg\b/.test(t)?'FBS':/hba1c|glycated haemoglobin|glycated hemoglobin/.test(t)?'HbA1c':null;return type?{...x,type,value:x.result,unit:x.unit||(type==='HbA1c'?'%':'mg/dL'),source:'Lab report'}:null;}).filter(Boolean);
+ const combinedGlucose=[...d.filter(x=>['FBS','PPBS','RBS','CGM','HbA1c'].includes(x.type)&&String(x.value??'').trim()!==''&&Number.isFinite(Number(x.value))),...labGlucose].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.time||'').localeCompare(a.time||''));
+ const glucoseOnly=combinedGlucose.filter(x=>['FBS','PPBS','RBS','CGM'].includes(x.type));
+ const chartPool=combinedGlucose;
  const latest=glucoseOnly[0];
- const latestHb=d.find(x=>x.type==='HbA1c')||lr.find(x=>(x.test||'').toLowerCase().includes('hba1c')&&Number.isFinite(Number(x.result)));
+ const latestHb=combinedGlucose.find(x=>x.type==='HbA1c')||null;
  const sum=(arr,k)=>arr.reduce((n,x)=>n+(Number(x[k])||0),0);
 
  let latestGlucoseHtml='—',latestSub='No readings yet';
@@ -1372,7 +1419,7 @@ function renderDashboard(){
 
  const filteredChart=chartFilter==='ALL'?chartPool:chartPool.filter(x=>x.type===chartFilter);
  document.getElementById('glucoseCount').textContent=`${filteredChart.length} reading${filteredChart.length===1?'':'s'}`;
- const recent=filteredChart.slice(0,18).reverse();
+ const recent=filteredChart.slice().reverse();
  const isHbOnly=chartFilter==='HbA1c';
  const maxVal=isHbOnly?Math.max(12,...recent.map(x=>Number(x.value))):Math.max(220,...recent.map(x=>x.type==='HbA1c'?Number(x.value)*20:Number(x.value)));
 
@@ -1417,26 +1464,8 @@ function renderDashboard(){
    yearBracketsEl.innerHTML='';
  }
 
- const items=[
-   ['diabetes','♥','Diabetic Journey','Glucose & HbA1c logs',d.length],
-   ['exercise','⌁','Exercise & Activity','Workouts & movement',e.length],
-   ['food','♧','Food & Nutrition','Logged meals & macros',f.length],
-   ['body','◉','Body Measurements',"5'5.5\" · Vitals & BMI",b.length],
-   ['sleep','☾','Sleep & Lifestyle','Shift sleep & hydration',s.length],
-   ['medications','💊','Meds & Prescriptions','Oral meds, insulin & supps',md.length],
-   ['labReports','🧪','Medical Lab Reports','Panels, Insulin & HOMA',lr.length],
-   ['journal','✎','Health Journal','Notes & observations',records('journal').length]
- ];
- document.getElementById('overview').innerHTML=items.map(x=>`
-   <div class="quick" onclick="go('${x[0]}')">
-     <div class="quick-left">
-       <div class="quick-ico">${x[1]}</div>
-       <div><b>${x[2]}</b><small>${esc(x[3])}</small></div>
-     </div>
-     <span class="quick-count">${x[4]}</span>
-   </div>`).join('');
 
- const all=Object.entries(labels).filter(([k])=>k!=='dashboard'&&k!=='profile').flatMap(([k])=>(db[k]||[]).map(x=>{
+ const all=Object.entries(labels).filter(([k])=>k!=='dashboard'&&k!=='profile'&&k!=='movementSessions').flatMap(([k])=>(db[k]||[]).map(x=>{
    let detail='';
    if(k==='diabetes'){
      const st=getGlucoseStatus(x.type,x.value,x.unit);
@@ -1488,15 +1517,9 @@ function renderTables(){
 
   const eArr=records('exercise');
   document.getElementById('count-exercise').textContent=`${eArr.length} record${eArr.length===1?'':'s'} in selected period`;
-  document.getElementById('rows-exercise').innerHTML=eArr.length?eArr.map(x=>`<tr>
-    <td><strong>${fmtDateDMY(x.date)}</strong></td>
-    <td>${val(x,'activity')}</td>
-    <td>${val(x,'duration',' min')}</td>
-    <td>${exDetails(x)}</td>
-    <td>${kcalCell(x)}</td>
-    <td>${val(x,'notes')}</td>
-    <td>${actionCell('exercise',x.id)}</td>
-  </tr>`).join(''):'<tr><td colspan="7" class="empty">No exercise entries for this period.</td></tr>';
+  const exGroups=new Map();eArr.forEach(x=>{const key=(x.date||'')+'|'+(x.activity||'Other');if(!exGroups.has(key))exGroups.set(key,[]);exGroups.get(key).push(x);});
+  document.getElementById('rows-exercise').innerHTML=eArr.length?[...exGroups.entries()].map(([key,list])=>{const x=list[0],duration=list.reduce((s,r)=>s+(Number(r.duration)||0),0),kcal=list.reduce((s,r)=>s+exKcal(r).kcal,0),distance=list.reduce((s,r)=>s+(Number(r.distance)||0),0),steps=list.reduce((s,r)=>s+(Number(r.steps)||0),0);const details=list.map(r=>`<div style="padding:5px 0;border-top:1px solid var(--line)">${fmtDateDMY(r.date)} · ${esc(r.time||'')} ${esc(exDetails(r))} · ${Number(r.duration)||0} min · ${exKcal(r).kcal} kcal ${actionCell('exercise',r.id)}</div>`).join('');return `<tr><td><strong>${fmtDateDMY(x.date)}</strong></td><td><b>${esc(x.activity||'Other')}</b><div class="muted" style="font-size:10px">${list.length} session${list.length===1?'':'s'}</div><details><summary style="cursor:pointer;color:var(--teal);font-size:10.5px">View sessions</summary>${details}</details></td><td>${duration} min</td><td>${distance?distance.toFixed(2)+' km · ':''}${steps?steps.toLocaleString('en-IN')+' steps':''}</td><td>${kcal} kcal</td><td>${esc(list.map(r=>r.notes).filter(Boolean).join(' · ')||'—')}</td><td>${list.length===1?actionCell('exercise',x.id):'Edit/delete individual sessions above'}</td></tr>`;}).join(''):'<tr><td colspan="7" class="empty">No exercise entries for this period.</td></tr>';
+  renderMovementSummaries();
 
   const fArr=records('food');
   document.getElementById('count-food').textContent=`${fArr.length} record${fArr.length===1?'':'s'} in selected period`;
@@ -1830,6 +1853,10 @@ function openModal(key,id=null,prefill=null){
     }
 
     const itemsDB=[
+      {keys:['idli','idly','steamed idli'],label:'Idli (steamed)',cal:146,carb:29.5,prot:4.4,fat:0.4,fib:1.0,per100:true,unitGrams:40,isRawGrain:false},
+      {keys:['plain dosa','dosa'],label:'Plain dosa',cal:168,carb:29.0,prot:3.9,fat:3.7,fib:1.2,per100:true,unitGrams:80,isRawGrain:false},
+      {keys:['rava upma','upma'],label:'Rava upma',cal:150,carb:22.0,prot:3.6,fat:5.5,fib:1.8,per100:true,unitGrams:150,isRawGrain:false},
+      {keys:['pongal'],label:'Ven pongal',cal:160,carb:23.0,prot:4.5,fat:5.5,fib:1.5,per100:true,unitGrams:150,isRawGrain:false},
       {keys:['sprouted whole green gram','sprouted green gram','sprouted moong','moong sprouts','sprouts'],label:'Sprouted Whole Green Gram',cal:105,carb:19.0,prot:7.5,fat:0.5,fib:4.5,per100:true,unitGrams:100,isRawGrain:false},
       {keys:['whole green gram','green gram','green grams','pesalu','whole moong'],label:'Whole Green Gram (Raw)',cal:334,carb:59.9,prot:24.5,fat:1.2,fib:16.3,per100:true,unitGrams:100,isRawGrain:true},
       {keys:['sona masoori','white rice','raw rice','rice'],label:'Sona Masoori / White Rice',cal:356,carb:78.2,prot:6.8,fat:0.5,fib:1.4,per100:true,unitGrams:100,isRawGrain:true},
@@ -1861,7 +1888,10 @@ function openModal(key,id=null,prefill=null){
       segments.forEach((seg,idx)=>{
         const pairedQty=qParts[idx]||'';
         const combined=`${seg} ${pairedQty}`.toLowerCase();
-        const item=itemsDB.find(x=>x.keys.some(k=>combined.includes(k)));
+        const item=itemsDB.find(x=>x.keys.some(k=>{
+          if(k==='idli'||k==='idly'||k==='steamed idli')return !/idli\s*podi/.test(combined)&&new RegExp('(^|[^a-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(combined);
+          return combined.includes(k);
+        }));
         if(!item)return;
 
         const allMatches=[...combined.matchAll(/(\d+(?:\.\d+)?)\s*(g|gm|gms|gram|grams|ml)?\b/g)];
@@ -1921,7 +1951,9 @@ function openModal(key,id=null,prefill=null){
     };
 
     foodIn.addEventListener('input',autoCalcFoodMacros);
+    foodIn.addEventListener('change',autoCalcFoodMacros);
     qtyIn.addEventListener('input',autoCalcFoodMacros);
+    qtyIn.addEventListener('change',autoCalcFoodMacros);
     wtIn.addEventListener('change',autoCalcFoodMacros);
     if((foodIn.value||'').trim() || (qtyIn.value||'').trim())autoCalcFoodMacros();
   }
@@ -2034,13 +2066,26 @@ async function extractRawTextFromFile(file,onProgress=null){
     }
   }
 
-  // 3. Image / Photo upload -> Run Tesseract OCR directly
-  if(file.type.startsWith('image/') && typeof Tesseract!=='undefined'){
-    if(onProgress)onProgress('Running OCR on uploaded photo...');
+  // 3. Image / Photo upload -> normalize, upscale and OCR (also handle image extensions when MIME is blank)
+  const isImage=file.type.startsWith('image/') || /\.(png|jpe?g|webp|bmp|tiff?)$/i.test(name);
+  if(isImage){
+    if(onProgress)onProgress('Preparing image and running OCR...');
+    if(typeof Tesseract==='undefined')throw new Error('Image OCR engine did not load. Check your internet connection, then retry or enter the results manually.');
+    let objectUrl=null;
     try{
-      const res=await Tesseract.recognize(file,'eng');
-      if(res?.data?.text)return res.data.text;
-    }catch(err){}
+      const img=await new Promise((resolve,reject)=>{objectUrl=URL.createObjectURL(file);const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('Could not decode the uploaded image.'));im.src=objectUrl;});
+      const scale=Math.min(3,Math.max(1.5,1800/Math.max(img.width,img.height)));
+      const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      const imageData=ctx.getImageData(0,0,canvas.width,canvas.height);const px=imageData.data;
+      for(let i=0;i<px.length;i+=4){const gray=Math.round(.299*px[i]+.587*px[i+1]+.114*px[i+2]);const contrast=Math.max(0,Math.min(255,(gray-128)*1.35+128));px[i]=px[i+1]=px[i+2]=contrast;}
+      ctx.putImageData(imageData,0,0);
+      const res=await Tesseract.recognize(canvas,'eng',{logger:m=>{if(onProgress&&m.status==='recognizing text')onProgress(`Recognizing image text… ${Math.round((m.progress||0)*100)}%`);}});
+      canvas.width=canvas.height=0;
+      const textOut=res?.data?.text||'';
+      if(textOut.trim().length>8)return textOut;
+      throw new Error('OCR could not read enough text from this image. Try a sharper, well-lit image with the report text filling the frame.');
+    }finally{if(objectUrl)URL.revokeObjectURL(objectUrl)}
   }
 
   // 4. Plain text / fallback
@@ -2161,7 +2206,7 @@ function detectPrimaryPanelFromText(txt,fileName){
   if(s.includes('LIPID PROFILE')||s.includes('CHOLESTEROL-TOTAL'))return 'LIPID';
   if(s.includes('LIVER FUNCTION')||s.includes('LFT'))return 'LFT';
   if(s.includes('RENAL PROFILE')||s.includes('KIDNEY FUNCTION')||s.includes('RFT'))return 'RFT';
-  if(s.includes('HBA1C')||s.includes('GLYCATED HEMOGLOBIN'))return 'HBA1C';
+  if(s.includes('HBA1C')||s.includes('GLYCATED HEMOGLOBIN')||/\bFBS\b|\bFPG\b|\bPPBS\b|FASTING\s*(?:PLASMA\s*)?GLUCOSE|POST\s*-?\s*PRANDIAL/.test(s))return 'HBA1C';
   return activeLabPanelId;
 }
 
@@ -2180,8 +2225,8 @@ function parseLabParametersFromText(txt,fileName){
     {panelId:'HOMA_GLUCOSE',test:'Quicki',rx:/QUICKI[^0-9]{0,35}(\d+(?:\.\d+)?)/i,unit:'Index',range:'> 0.357'},
     {panelId:'HBA1C',test:'HbA1c (Glycated Hemoglobin)',rx:/(?:HBA1C,?\s*GLYCATED\s*HEMOGLOBIN|GLYCO\s*HB\s*\(?HBA1C\)?)[^0-9]{0,25}(\d+(?:\.\d+)?)/i,unit:'%',range:'< 5.7 (Target < 7.0)'},
     {panelId:'HBA1C',test:'Estimated Average Glucose (eAG)',rx:/ESTIMATED\s*AVERAGE\s*GLUCOSE\s*\(?eAG\)?[^0-9]{0,25}(\d+(?:\.\d+)?)/i,unit:'mg/dL',range:'60 - 110 (eAG) | < 154'},
-    {panelId:'HBA1C',test:'Fasting Plasma Glucose',rx:/(?:FASTING\s*PLASMA\s*GLUCOSE|GLUCOSE\s*FASTING)[^0-9]{0,25}(\d+(?:\.\d+)?)/i,unit:'mg/dL',range:'Normal : 70 - 100 | Prediabetes : 100-125 | Diabetic : >=126'},
-    {panelId:'HBA1C',test:'Postprandial Blood Sugar',rx:/POST\s*-?\s*PRANDIAL\s*(?:BLOOD\s*)?(?:SUGAR|GLUCOSE)[^0-9]{0,25}(\d+(?:\.\d+)?)/i,unit:'mg/dL',range:'Normal: Below 140 mg/dL | Prediabetes: 140–199 mg/dL | Diabetes: 200 mg/dL or higher'},
+    {panelId:'HBA1C',test:'Fasting Plasma Glucose',rx:/(?:FASTING\s*PLASMA\s*GLUCOSE|GLUCOSE\s*FASTING|\bFBS\b|\bFBG\b|\bFPG\b)[^0-9]{0,45}(\d{2,3}(?:\.\d+)?)/i,unit:'mg/dL',range:'Normal : 70 - 100 | Prediabetes : 100-125 | Diabetic : >=126'},
+    {panelId:'HBA1C',test:'Postprandial Blood Sugar',rx:/(?:POST\s*-?\s*PRANDIAL\s*(?:PLASMA\s*|BLOOD\s*)?(?:SUGAR|GLUCOSE)?|\bPPBS\b|\bPP\s*BLOOD\s*SUGAR)[^0-9]{0,45}(\d{2,3}(?:\.\d+)?)/i,unit:'mg/dL',range:'Normal: Below 140 mg/dL | Prediabetes: 140–199 mg/dL | Diabetes: 200 mg/dL or higher'},
     {panelId:'LIPID',test:'Total Cholesterol',rx:/(?:TOTAL\s*CHOLESTEROL|CHOLESTEROL-TOTAL)[^0-9]{0,25}(\d+(?:\.\d+)?)/i,unit:'mg/dL',range:'<= 200 (0 - 199)'},
     {panelId:'LIPID',test:'Triglycerides',rx:/TRIGLYCERIDES[^0-9]{0,25}(\d+(?:\.\d+)?)/i,unit:'mg/dL',range:'< 150 (60 - 145)'},
     {panelId:'LIPID',test:'HDL Cholesterol',rx:/(?:\bHDL\s*CHOLESTEROL|CHOLESTEROL-HDL\s*DIRECT)[^0-9]{0,25}(\d+(?:\.\d+)?)/i,unit:'mg/dL',range:'40 - 60 (35 - 80)'},
@@ -2300,10 +2345,10 @@ function appendExtractReviewRow(item){
   row.dataset.panelId=inferredId;
   row.innerHTML=`
     <div>
-      <input type="text" class="er-test" value="${esc(item.test||'')}" placeholder="Parameter name" required>
+      <input type="text" class="er-test" value="${esc(item.test||'')}" placeholder="Parameter name">
       <div style="font-size:10px;color:var(--teal);font-weight:700;margin-top:2px" class="er-panel-badge">${esc(pObj.name)}</div>
     </div>
-    <input type="text" class="er-result" value="${esc(item.result||'')}" placeholder="Value" required>
+    <input type="text" class="er-result" value="${esc(item.result||'')}" placeholder="Value (leave blank if not tested)">
     <input type="text" class="er-unit" value="${esc(item.unit||'')}" placeholder="Unit">
     <input type="text" class="er-range" value="${esc(item.range||'')}" placeholder="Ref interval">
     <button type="button" class="btn-xs del" title="Remove row">✕</button>
@@ -2379,7 +2424,7 @@ document.getElementById('extractReviewForm').addEventListener('submit',e=>{
     const result=r.querySelector('.er-result').value.trim();
     const unit=r.querySelector('.er-unit').value.trim();
     const range=r.querySelector('.er-range').value.trim();
-    if(!rawTest || !result)return;
+    if(!rawTest || !result) return; // Blank result means this test was not performed; skip it without blocking keyboard navigation.
     const rowPanelId=selectedCategory==='MULTIPLE_REPORTS'
       ? inferPanelIdFromTestName(rawTest,r.dataset.panelId||activeLabPanelId)
       : selectedCategory;
@@ -2522,11 +2567,15 @@ document.getElementById('uploadLabFile').addEventListener('change',async e=>{
   try{
     const rawTxt=await extractRawTextFromFile(file,msg=>{labOcrStatus.textContent=`⏳ ${msg}`;});
     const parsed=parseLabParametersFromText(rawTxt,file.name);
+    const glucose=parseDiabetesFromText(rawTxt,file.name);
+    const found=parsed.found.slice();
+    glucose.readings.forEach(r=>{const test=r.type==='FBS'?'Fasting Plasma Glucose (FBS)':r.type==='PPBS'?'Postprandial Blood Sugar (PPBS)':r.type==='HbA1c'?'HbA1c (Glycated Hemoglobin)':r.type;if(!found.some(x=>x.test===test||x.result===r.value&&x.panelId==='HBA1C'))found.push({panelId:'HBA1C',panel:'HBA1C',test,result:r.value,unit:r.unit,range:''});});
     const detectedPanel=detectPrimaryPanelFromText(rawTxt,file.name);
     labOcrStatus.classList.remove('active');
-    openExtractReviewModal(file.name,parsed.date,parsed.provider,parsed.found,detectedPanel);
+    openExtractReviewModal(file.name,parsed.date||glucose.date,parsed.provider||glucose.provider,found,detectedPanel);
   }catch(err){
     labOcrStatus.classList.remove('active');
+    labOcrStatus.textContent='OCR could not read this file: '+(err&&err.message?err.message:'Unknown error')+' Review the blank fields and enter available results manually.';
     const detectedPanel=detectPrimaryPanelFromText('',file.name);
     openExtractReviewModal(file.name,new Date().toISOString().slice(0,10),'',[],detectedPanel);
   }
@@ -2860,7 +2909,8 @@ const tabSheetMap={
   'Meds & Prescriptions':'medications',
   'Medical Lab Reports':'labReports',
   'Health Journal & Notes':'journal',
-  'Profile':'profile'
+  'Profile':'profile',
+  'Movement Sessions':'movementSessions'
 };
 
 const exportHeaders={
@@ -2872,7 +2922,8 @@ const exportHeaders={
   medications:[['date','Date'],['medCategory','Category'],['medicine','Medicine / Insulin / Supplement'],['dosage','Dosage'],['schedule','Schedule / Timing'],['provider','Doctor / Clinic'],['notes','Notes']],
   labReports:[['date','Date'],['panel','Panel / Category'],['test','Test Name'],['result','Result'],['unit','Unit'],['range','Bio. Ref. Interval'],['provider','Lab / Doctor'],['notes','Notes']],
   profile:[['date','Date'],['dob','Date of Birth'],['gender','Gender'],['heightCm','Height (cm)']],
-  journal:[['date','Date'],['category','Category'],['title','Title'],['observation','Observation / Summary'],['reference','Reference URL'],['notes','Notes']]
+  journal:[['date','Date'],['category','Category'],['title','Title'],['observation','Observation / Summary'],['reference','Reference URL'],['notes','Notes']],
+  movementSessions:[['date','Date'],['time','Start Time'],['activity','Activity'],['mode','Mode'],['steps','Steps'],['distance','Distance (km)'],['duration','Duration (min)'],['speed','Average Speed (km/h)'],['calories','Calories (kcal)'],['distanceSource','Distance Source'],['startAt','Start Timestamp'],['endAt','End Timestamp']]
 };
 
 const headerToKeyMap={};
@@ -2889,7 +2940,7 @@ function xmlEsc(s){
 }
 
 function exportExcel(onlyKeys=null){
-  const keys=onlyKeys||['diabetes','exercise','food','body','sleep','medications','labReports','journal','profile'];
+  const keys=onlyKeys||['diabetes','exercise','food','body','sleep','medications','labReports','journal','profile','movementSessions'];
   const year=selected();
   const fileName=`Gangadhars_Diabetic_Journal_${onlyKeys&&onlyKeys.length===1?labels[onlyKeys[0]].replace(/[^a-z0-9]/gi,'_'):'All_Data'}_${year||'All_Years'}.xlsx`;
 
@@ -3351,56 +3402,102 @@ openModal=function(key,id=null,prefill=null){
   if(key==='diabetes'&&!existing)setupDiabetesUpload();
 };
 
-/* ---------- Calorie circle (dashboard) ---------- */
+/* ---------- Calorie circle (dashboard): food target + separate activity ---------- */
 (function(){
   let day=todayISO_();
+  const TARGET_KEY='gj_daily_food_target_kcal';
   const fmt=n=>Math.round(n).toLocaleString('en-IN');
   const isoOf=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
   function dayLabel(){const t=todayISO_();if(day===t)return 'Today';if(day===isoOf(new Date(Date.now()-864e5)))return 'Yesterday';const [Y,M,D]=day.split('-');return D+'/'+M+'/'+Y}
+  function dateKey(value){
+    const v=String(value||'').trim();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
+    const dmy=v.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+    if(dmy)return `${dmy[3]}-${String(dmy[2]).padStart(2,'0')}-${String(dmy[1]).padStart(2,'0')}`;
+    const d=new Date(v);return Number.isNaN(d.getTime())?'':isoOf(d);
+  }
   function calc(){
-    const f=(db.food||[]).filter(x=>x.date===day),num=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);
-    const eaten=num(f,'calories'),carbs=num(f,'carbs'),prot=num(f,'protein'),fib=num(f,'fibre');
-    let act=0,est=false,n=0;(db.exercise||[]).filter(x=>x.date===day).forEach(x=>{const r=exKcal(x);act+=r.kcal;if(r.est&&r.kcal)est=true;n++});
+    const f=(db.food||[]).filter(x=>dateKey(x.date)===day),num=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);
+    const eaten=num(f,'calories'),carbs=num(f,'carbs'),prot=num(f,'protein'),fib=num(f,'fibre'),fat=num(f,'fat'),sugar=num(f,'sugar');
+    let act=0,est=false,n=0;(db.exercise||[]).filter(x=>dateKey(x.date)===day).forEach(x=>{const r=exKcal(x);act+=r.kcal;if(r.est&&r.kcal)est=true;n++});
+    const sessions=(db.movementSessions||[]).filter(x=>dateKey(x.date)===day);
+    sessions.forEach(x=>{let kcal=Number(x.calories);if(!Number.isFinite(kcal)||x.calories===null||x.calories===''){const wt=Number(x.weightKg)||bodyWeightOn(day);const mins=Number(x.duration)||0;const met=/running/i.test(x.activity||'')?8:/jog/i.test(x.activity||'')?7:/walking/i.test(x.activity||'')?3.5:3.5;kcal=wt>0&&mins>0?Math.max(0,Math.round((met-1)*wt*mins/60)):0;est=true;}act+=kcal;if(x.caloriesEst!==false&&kcal>0)est=true;n++});
     const wt=bodyWeightOn(day),h=USER_PROFILE.heightCm,age=getUserAge(),male=USER_PROFILE.gender!=='female';
-    const bmr=wt?10*wt+6.25*h-5*age+(male?5:-161):null,maint=bmr?bmr*1.2:null,burnt=maint?maint+act:null;
-    return {eaten,carbs,prot,fib,act,est,n,wt,bmr,maint,burnt,age,net:burnt?eaten-burnt:null};
+    const bmr=wt&&USER_PROFILE.dob&&USER_PROFILE.gender?10*wt+6.25*h-5*age+(male?5:-161):null,maint=bmr?bmr*1.2:null,burnt=maint?maint+act:null;
+    const target=Math.max(0,Number(localStorage.getItem(TARGET_KEY))||0),remaining=target-eaten;
+    return {eaten,carbs,prot,fib,fat,sugar,act,est,n,wt,bmr,maint,burnt,age,net:f.length&&burnt!=null?eaten-burnt:null,target,remaining,foodCount:f.length};
   }
   window.renderCalCircle=function(){
     const el=$q('calCard');if(!el)return;
     const c=calc(),R1=68,R2=51,C1=2*Math.PI*R1,C2=2*Math.PI*R2,TEAL='#14b8a6',BLUE='#3b82f6',ORANGE='#f97316';
-    let outer='',inner='';
-    outer+=`<circle cx="80" cy="80" r="${R1}" fill="none" stroke="var(--line)" stroke-width="12"/>`;
-    inner+=`<circle cx="80" cy="80" r="${R2}" fill="none" stroke="var(--line)" stroke-width="12"/>`;
-    let center,label;
-    if(c.burnt){
-      const mL=c.maint/c.burnt*C1,aL=c.act/c.burnt*C1;
-      outer+=`<circle cx="80" cy="80" r="${R1}" fill="none" stroke="${BLUE}" stroke-width="12" stroke-dasharray="${Math.max(0,mL-(aL>0?2:0))} ${C1}"/>`;
-      if(aL>0)outer+=`<circle cx="80" cy="80" r="${R1}" fill="none" stroke="${ORANGE}" stroke-width="12" stroke-dasharray="${aL} ${C1}" stroke-dashoffset="${-mL}"/>`;
-      const fr=c.eaten/c.burnt,col=fr>1.1?'#ef4444':fr>1?'#f59e0b':TEAL;
-      if(c.eaten>0)inner+=`<circle cx="80" cy="80" r="${R2}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Math.max(1,Math.min(1,fr)*C2)} ${C2}"/>`;
-      const left=c.burnt-c.eaten;center=fmt(Math.abs(left));label=left>=0?'kcal left':'kcal over';
-    }else{
-      if(c.eaten>0)inner+=`<circle cx="80" cy="80" r="${R2}" fill="none" stroke="${TEAL}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C2*0.25} ${C2}"/>`;
-      center=fmt(c.eaten);label='kcal eaten';
-    }
-    const net=c.net,netTxt=net==null?'—':(net>0?'+':net<0?'−':'')+fmt(Math.abs(net))+' kcal';
-    const row=(col,n,v,sub)=>`<div class="cc-row"><span><i style="background:${col}"></i>${n}</span><b>${v}${sub||''}</b></div>`;
-    let foot='';
-    if(!c.wt)foot='Add your weight in <b>Body Measurements</b> to see maintenance kcal.';
-    else if(!USER_PROFILE.gender||!USER_PROFILE.dob)foot='Set date of birth &amp; gender in <b>Body Measurements → Profile</b> for accurate maintenance.';
-    else foot=`Maintenance = BMR ${fmt(c.bmr)} × 1.2 · ${c.age} yrs · ${c.wt} kg`;
-    el.innerHTML=`<div class="cc-head"><h3>Energy balance · kcal</h3><span class="cc-nav"><button type="button" data-d="-1" aria-label="Previous day">‹</button><b data-d="0">${dayLabel()}</b><button type="button" data-d="1" aria-label="Next day" style="visibility:${day>=todayISO_()?'hidden':'visible'}">›</button></span></div>
+    let outer=`<circle cx="80" cy="80" r="${R1}" fill="none" stroke="var(--line)" stroke-width="12"/>`,inner=`<circle cx="80" cy="80" r="${R2}" fill="none" stroke="var(--line)" stroke-width="12"/>`;
+    const progress=c.target>0?Math.min(1,c.eaten/c.target):0;
+    if(c.target>0&&progress>0){const col=c.eaten>c.target?'#ef4444':c.eaten>c.target*.9?'#f59e0b':TEAL;inner+=`<circle cx="80" cy="80" r="${R2}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Math.max(1,progress*C2)} ${C2}"/>`;}
+    if(c.maint){const mL=c.maint/(c.maint+c.act)*C1,aL=c.act/(c.maint+c.act)*C1;outer+=`<circle cx="80" cy="80" r="${R1}" fill="none" stroke="${BLUE}" stroke-width="12" stroke-dasharray="${Math.max(0,mL-(aL>0?2:0))} ${C1}"/>`;if(aL>0)outer+=`<circle cx="80" cy="80" r="${R1}" fill="none" stroke="${ORANGE}" stroke-width="12" stroke-dasharray="${aL} ${C1}" stroke-dashoffset="${-mL}"/>`;}
+    const center=c.target?fmt(Math.max(0,c.remaining)):fmt(c.eaten),label=c.target?(c.remaining>=0?'kcal left':'kcal over'):'kcal eaten';
+    const row=(col,n,v,sub='')=>`<div class="cc-row"><span><i style="background:${col}"></i>${n}</span><b>${v}${sub}</b></div>`;
+    const netTxt=c.net==null?'Not available':(c.net<0?'Deficit ':'Surplus ')+fmt(Math.abs(c.net))+' kcal';
+    let foot=!c.foodCount?'No food logged yet. Estimated deficit is not calculated.':(!c.wt?'Add weight in Body Measurements for estimated maintenance.':(!USER_PROFILE.gender||!USER_PROFILE.dob?'Set DOB and gender in Profile for estimated maintenance.':'Estimated balance uses maintenance plus activity calories; it is not a measured value.'));
+    el.innerHTML=`<div class="cc-head"><h3>Energy & nutrition · kcal</h3><span class="cc-nav"><button type="button" data-d="-1" aria-label="Previous day">‹</button><b data-d="0">${dayLabel()}</b><button type="button" data-d="1" aria-label="Next day" style="visibility:${day>=todayISO_()?'hidden':'visible'}">›</button></span></div>
     <div class="cc-body"><div class="cc-ring"><svg viewBox="0 0 160 160">${outer}${inner}</svg><div class="mid"><b>${center}</b><span>${label}</span></div></div>
-    <div class="cc-list">${row(TEAL,'Eaten',fmt(c.eaten)+' kcal')}${row(BLUE,'Maintenance',c.maint?fmt(c.maint)+' kcal':'—')}${row(ORANGE,'Activity',fmt(c.act)+' kcal',c.est?' <em class="est-tag">est.</em>':'')}${row(net==null?'#94a3b8':net>0?'#f59e0b':'#22c55e',net==null?'Net':net>0?'Surplus':'Deficit',netTxt)}</div></div>
-    <div class="cc-macros"><span><i style="background:#f59e0b"></i>Carbs <b>${Math.round(c.carbs)} g</b></span><span><i style="background:#3b82f6"></i>Protein <b>${Math.round(c.prot)} g</b></span><span><i style="background:#22c55e"></i>Fibre <b>${Math.round(c.fib)} g</b></span></div>
-    <div class="cc-foot">${foot}</div>`;
+    <div class="cc-list">${row(TEAL,'Food eaten',fmt(c.eaten)+' kcal')}${row(BLUE,'Daily food target',c.target?fmt(c.target)+' kcal':'Not set')}${row(c.remaining<0?'#ef4444':'#14b8a6',c.remaining<0?'Over target':'Remaining',c.target?fmt(Math.abs(c.remaining))+' kcal':'Set target')}${row(ORANGE,'Activity burned',fmt(c.act)+' kcal',c.est?' <em class="est-tag">est.</em>':'')}${row('#94a3b8','Estimated energy balance',netTxt)}</div></div>
+    <div class="cc-macros"><span><i style="background:#f59e0b"></i>Carbs <b>${Math.round(c.carbs)} g</b></span><span><i style="background:#3b82f6"></i>Protein <b>${Math.round(c.prot)} g</b></span><span><i style="background:#22c55e"></i>Fibre <b>${Math.round(c.fib)} g</b></span><span><i style="background:#d97706"></i>Fat <b>${Math.round(c.fat)} g</b></span><span><i style="background:#8b5cf6"></i>Sugar <b>${Math.round(c.sugar)} g</b></span></div>
+    <div class="cc-target"><label for="ccTargetInput" style="font-size:10.5px;color:var(--muted);font-weight:700">Daily food target</label><input id="ccTargetInput" type="number" min="500" max="6000" step="50" placeholder="Set kcal" value="${c.target||''}"><button type="button" class="btn btn-light" data-target-save style="padding:5px 9px;font-size:10.5px">Save target</button><span style="font-size:10px;color:var(--muted)">Independent of maintenance calories</span></div>
+    <div class="cc-foot">${foot} ${c.maint?`<br>Reference: BMR ${fmt(c.bmr)} · Maintenance ${fmt(c.maint)} kcal · ${c.age} yrs · ${c.wt} kg.`:''}</div>`;
   };
   $q('calCard').addEventListener('click',e=>{
-    const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d,t=todayISO_();
-    if(d===0)day=t;else{const nd=isoOf(new Date(new Date(day+'T12:00:00').getTime()+d*864e5));if(nd>t)return;day=nd}
-    renderCalCircle();
+    const save=e.target.closest('[data-target-save]');if(save){const v=Number($q('ccTargetInput').value);if(!(v>=500&&v<=6000)){alert('Enter a daily calorie target between 500 and 6,000 kcal.');return;}localStorage.setItem(TARGET_KEY,String(Math.round(v)));renderCalCircle();return;}
+    const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d,t=todayISO_();if(d===0)day=t;else{const nd=isoOf(new Date(new Date(day+'T12:00:00').getTime()+d*864e5));if(nd>t)return;day=nd;}renderCalCircle();
   });
 })();
+
+/* ---------- Smart movement tracker / pedometer ---------- */
+(function(){
+  const $=id=>document.getElementById(id),DRAFT_KEY='gj_movement_draft_v1',STRIDE_KEY='gj_stride_m';
+  let state='idle',steps=0,lastStepAt=0,armed=true,baseline=9.81,prevSignal=0,startWall=0,elapsedBase=0,runStart=0,timer=null,watchId=null,gpsDistance=0,lastGps=null,intervals=[],nextInterval=900,activity='Walking',mode='step',sensorOn=false,sessionId=null;
+  const modal=$('movementBackdrop');
+  const fmtTime=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  const elapsed=()=>elapsedBase+(state==='running'?Math.max(0,(performance.now()-runStart)/1000):0);
+  const stride=()=>{const entered=Number($('mtStride').value);if(entered>=.3&&entered<=1.5)return entered;const h=Number(USER_PROFILE.heightCm)||166.4;return h*(/Jogging|Running/.test(activity)?0.55:0.415)/100;};
+  const weight=()=>bodyWeightOn(todayISO_());
+  const met=()=>({'Walking':3.3,'Jogging':7,'Running':8.3,'Treadmill Walking':3.5,'Treadmill Running':7.7}[activity]||3.3);
+  function distance(){const stepDist=steps*stride()/1000;return mode==='gps'&&gpsDistance>0?gpsDistance:stepDist;}
+  function calories(){const w=weight(),mins=elapsed()/60;return w>0&&mins>0?Math.round((met()-1)*w*mins/60):null;}
+  function update(){const sec=elapsed(),dist=distance(),speed=sec>0?dist/(sec/3600):0;$('mtSteps').textContent=steps.toLocaleString('en-IN');$('mtDistance').textContent=dist.toFixed(2)+' km';$('mtDuration').textContent=fmtTime(sec);$('mtSpeed').textContent=speed.toFixed(2)+' km/h';$('mtCalories').textContent=calories()==null?'—':calories()+' kcal';$('mtCadence').textContent=(sec>0?Math.round(steps/(sec/60)):0)+' /min';const last=intervals[intervals.length-1];$('mtInterval').textContent=last?last.speed.toFixed(2)+' km/h':'—';$('mtIntervals').textContent=intervals.length?'15-minute intervals: '+intervals.map((x,i)=>`${i+1}: ${x.distance.toFixed(2)} km · ${x.speed.toFixed(2)} km/h`).join(' | '):'A 15-minute average will appear after the first complete interval.';}
+  function saveDraft(){if(state==='idle')return;const d={state:'paused',steps,elapsed:elapsed(),activity,mode,intervals,nextInterval,startWall:startWall||Date.now(),gpsDistance};localStorage.setItem(DRAFT_KEY,JSON.stringify(d));}
+  function clearDraft(){localStorage.removeItem(DRAFT_KEY);}
+  function status(t){$('mtStatus').textContent=t;}
+  function motionHandler(e){if(state!=='running')return;const a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;const x=Number(a.x)||0,y=Number(a.y)||0,z=Number(a.z)||0;const mag=Math.sqrt(x*x+y*y+z*z);baseline=baseline*.92+mag*.08;const signal=mag-baseline;const now=performance.now();if(signal<.35)armed=true;if(armed&&signal>1.15&&prevSignal<=signal&&now-lastStepAt>300){steps++;lastStepAt=now;armed=false;update();}prevSignal=signal;}
+  async function requestMotion(){if(!window.isSecureContext)throw new Error('Phone motion sensors require a secure page (HTTPS or localhost). Host this HTML over HTTPS to enable automatic step counting.');if(typeof DeviceMotionEvent==='undefined')throw new Error('This browser does not expose a motion sensor. Use manual step entry or open this page in a supported mobile browser over HTTPS.');if(typeof DeviceMotionEvent.requestPermission==='function'){const p=await DeviceMotionEvent.requestPermission();if(p!=='granted')throw new Error('Motion permission was not granted. Enable Motion & Orientation access in browser settings.');}}
+  function gpsStart(){if(mode!=='gps'||!navigator.geolocation)return;watchId=navigator.geolocation.watchPosition(pos=>{const c=pos.coords;if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude)||c.accuracy>35)return;const cur={lat:c.latitude,lon:c.longitude,ts:pos.timestamp};if(lastGps){const rad=x=>x*Math.PI/180,dl=rad(cur.lat-lastGps.lat),dn=rad(cur.lon-lastGps.lon),a=Math.sin(dl/2)**2+Math.cos(rad(lastGps.lat))*Math.cos(rad(cur.lat))*Math.sin(dn/2)**2;const d=6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));if(d>.002&&d<.15)gpsDistance+=d;}lastGps=cur;update();},err=>status('GPS unavailable ('+err.message+'). Continuing with step-based distance.'),{enableHighAccuracy:true,maximumAge:1000,timeout:10000});}
+  function gpsStop(){if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;}lastGps=null;}
+  function startTimer(){if(timer)clearInterval(timer);timer=setInterval(()=>{if(state!=='running')return;const sec=elapsed();while(sec>=nextInterval){const currentDist=distance(),prev=intervals.reduce((a,b)=>a+b.distance,0);const d=Math.max(0,currentDist-prev);intervals.push({duration:900,distance:d,speed:d/0.25});nextInterval+=900;}update();saveDraft();},1000);}
+  function stopSensor(){window.removeEventListener('devicemotion',motionHandler);sensorOn=false;gpsStop();if(timer){clearInterval(timer);timer=null;}}
+  function setButtons(){const running=state==='running',paused=state==='paused';$('mtStart').disabled=state!=='idle';$('mtPause').disabled=!running;$('mtResume').disabled=!paused;$('mtFinish').disabled=state==='idle';$('mtDiscard').disabled=state==='idle';}
+  function reset(){stopSensor();state='idle';steps=0;lastStepAt=0;armed=true;baseline=9.81;prevSignal=0;startWall=0;elapsedBase=0;runStart=0;gpsDistance=0;intervals=[];nextInterval=900;sessionId=null;$('mtManualSteps').value='';$('mtTreadmillDistance').value='';update();setButtons();clearDraft();}
+  function open(){modal.classList.add('open');if(state==='idle'){activity=$('mtActivity').value;mode=$('mtMode').value;const saved=Number(localStorage.getItem(STRIDE_KEY));$('mtStride').value=saved||'';}update();}
+  function close(){if(state==='running'){if(!confirm('Tracking is active. Pause and close the tracker?'))return;pause();}modal.classList.remove('open');}
+  async function start(){activity=$('mtActivity').value;mode=$('mtMode').value;const custom=Number($('mtStride').value);if(custom>=.3&&custom<=1.5)localStorage.setItem(STRIDE_KEY,String(custom));try{if(mode!=='manual')await requestMotion();}catch(e){status(e.message+' You can still use Manual mode.');return;}state='running';startWall=Date.now();runStart=performance.now();if(mode!=='manual'){window.addEventListener('devicemotion',motionHandler,{passive:true});sensorOn=true;}gpsStart();startTimer();setButtons();status(mode==='manual'?'Manual session running. Enter steps when finished.':'Tracking active. Keep the phone with you and leave this screen open.');update();}
+  function pause(){if(state!=='running')return;elapsedBase=elapsed();state='paused';stopSensor();saveDraft();setButtons();status('Paused. Your recorded steps and elapsed time are saved.');update();}
+  async function resume(){if(state!=='paused')return;try{if(mode!=='manual')await requestMotion();}catch(e){status(e.message);return;}state='running';runStart=performance.now();if(mode!=='manual'){window.addEventListener('devicemotion',motionHandler,{passive:true});sensorOn=true;}gpsStart();startTimer();setButtons();status('Tracking resumed.');}
+  function finish(){if(state==='idle')return; if(state==='running'){elapsedBase=elapsed();state='paused';stopSensor();}const manual=Number($('mtManualSteps').value);if(Number.isFinite(manual)&&$('mtManualSteps').value.trim()!==''&&manual>=0)steps=Math.round(manual);let dist=distance();const treadmill=Number($('mtTreadmillDistance').value);if(/Treadmill/.test(activity)&&treadmill>0)dist=treadmill;const secs=elapsed(),mins=secs/60,wt=weight(),kcal=wt>0?Math.round((met()-1)*wt*mins/60):0;if(!(secs>0||steps>0||dist>0)){alert('No movement was recorded. Track for a little longer or enter steps before saving.');state='paused';setButtons();return;}const sessionDateObj=new Date(startWall||Date.now());const sessionDate=sessionDateObj.getFullYear()+'-'+String(sessionDateObj.getMonth()+1).padStart(2,'0')+'-'+String(sessionDateObj.getDate()).padStart(2,'0');const session={id:Date.now()+Math.floor(Math.random()*10000),date:sessionDate,time:new Date(startWall||Date.now()).toTimeString().slice(0,5),startAt:new Date(startWall||Date.now()).toISOString(),endAt:new Date().toISOString(),activity,mode,steps,duration:Math.round(mins*10)/10,distance:Math.round(dist*1000)/1000,speed:mins>0?Math.round(dist/(mins/60)*100)/100:0,calories:wt>0?kcal:null,caloriesEst:wt>0,weightKg:wt||null,strideM:stride(),intervals:intervals.slice(),distanceSource:/Treadmill/.test(activity)&&treadmill>0?'manual treadmill':mode==='gps'&&gpsDistance>0?'GPS':'step estimate'};if(!db.movementSessions)db.movementSessions=[];db.movementSessions.push(session);saveDB();clearDraft();reset();modal.classList.remove('open');render();}
+  function discard(){if(state!=='idle'&&!confirm('Discard this movement session?'))return;reset();status('Session discarded.');}
+  $('trackMovementBtn').addEventListener('click',open);$('mtClose').addEventListener('click',close);$('mtStart').addEventListener('click',start);$('mtPause').addEventListener('click',pause);$('mtResume').addEventListener('click',resume);$('mtFinish').addEventListener('click',finish);$('mtDiscard').addEventListener('click',discard);
+  $('mtActivity').addEventListener('change',()=>{activity=$('mtActivity').value;update();});$('mtMode').addEventListener('change',()=>{mode=$('mtMode').value;status(mode==='manual'?'Manual mode selected. Enter steps and duration after your activity.':'Sensor mode selected. Press Start to request permission.');});
+  $('mtManualSteps').addEventListener('input',()=>{if(mode==='manual'&&$('mtManualSteps').value.trim()!==''){steps=Math.max(0,Math.round(Number($('mtManualSteps').value)||0));update();}});
+  $('movementBackdrop').addEventListener('click',e=>{if(e.target===modal)close();});window.addEventListener('pagehide',saveDraft);
+  const recovered=(()=>{try{return JSON.parse(localStorage.getItem(DRAFT_KEY)||'null')}catch(e){return null}})();if(recovered&&recovered.steps>=0){steps=Number(recovered.steps)||0;elapsedBase=Number(recovered.elapsed)||0;activity=recovered.activity||'Walking';mode=recovered.mode||'step';intervals=Array.isArray(recovered.intervals)?recovered.intervals:[];nextInterval=Number(recovered.nextInterval)||900;gpsDistance=Number(recovered.gpsDistance)||0;state='paused';startWall=Number(recovered.startWall)||Date.now();$('mtActivity').value=activity;$('mtMode').value=mode;setButtons();update();status('Recovered a saved session as paused. Tracking could not count movement while the browser was closed. Press Resume to continue.');}
+  window.deleteMovementSession=function(id){if(!confirm('Delete this movement session? The daily summary and calorie totals will update.'))return;db.movementSessions=(db.movementSessions||[]).filter(x=>String(x.id)!==String(id));saveDB();render();};
+  window.editMovementSession=function(id){const x=(db.movementSessions||[]).find(z=>String(z.id)===String(id));if(!x)return;const st=prompt('Correct steps:',x.steps);if(st===null)return;const ds=prompt('Correct distance in km:',x.distance);if(ds===null)return;const du=prompt('Correct active duration in minutes:',x.duration);if(du===null)return;const ca=prompt('Correct estimated calories burned:',x.calories);if(ca===null)return;x.steps=Math.max(0,Number(st)||0);x.distance=Math.max(0,Number(ds)||0);x.duration=Math.max(0,Number(du)||0);x.speed=x.duration>0?Math.round(x.distance/(x.duration/60)*100)/100:0;x.calories=Math.max(0,Number(ca)||0);saveDB();render();};
+})();
+
+/* ---------- Consolidated daily movement + same-activity summaries ---------- */
+function renderMovementSummaries(){
+  const host=document.getElementById('movementSummary');if(!host)return;
+  const all=records('movementSessions');
+  const byDate=new Map();all.forEach(x=>{if(!byDate.has(x.date))byDate.set(x.date,[]);byDate.get(x.date).push(x);});
+  host.innerHTML=all.length?[...byDate.entries()].map(([date,list])=>{const steps=list.reduce((s,x)=>s+(Number(x.steps)||0),0),dist=list.reduce((s,x)=>s+(Number(x.distance)||0),0),mins=list.reduce((s,x)=>s+(Number(x.duration)||0),0),kcal=list.reduce((s,x)=>s+(Number(x.calories)||0),0),hasKcal=list.every(x=>x.calories!==null&&x.calories!==undefined&&x.calories!==''),speed=mins>0?dist/(mins/60):0;const types=[...new Set(list.map(x=>x.activity))].join(', ');return `<div class="movement-day"><div class="movement-day-head"><div><b>Daily Movement · ${esc(fmtDateDMY(date))}</b><div class="muted" style="font-size:11px">${esc(types)} · ${list.length} session${list.length===1?'':'s'}</div></div><span class="pill">${hasKcal?kcal+' kcal estimated':'Calories need body weight'}</span></div><div class="movement-metrics"><div class="movement-metric"><b>${steps.toLocaleString('en-IN')}</b><small>Steps</small></div><div class="movement-metric"><b>${dist.toFixed(2)} km</b><small>Distance</small></div><div class="movement-metric"><b>${Math.round(mins)} min</b><small>Active duration</small></div><div class="movement-metric"><b>${speed.toFixed(2)} km/h</b><small>Average speed</small></div><div class="movement-metric"><b>${hasKcal?kcal+' kcal':'—'}</b><small>Activity calories</small></div></div><details style="margin-top:8px"><summary style="cursor:pointer;color:var(--teal);font-size:11.5px;font-weight:750">View individual sessions (${list.length})</summary><div class="movement-session-list">${list.map(x=>`<div class="movement-session"><span><b>${esc(x.activity)}</b> · ${esc(x.time||'—')} · ${Number(x.duration)||0} min · ${(Number(x.steps)||0).toLocaleString('en-IN')} steps · ${(Number(x.distance)||0).toFixed(2)} km · ${Number(x.speed||0).toFixed(2)} km/h · ${Number(x.calories)||0} kcal</span><span><button class="btn-xs" type="button" onclick="editMovementSession(${Number(x.id)})">✎ Edit</button> <button class="btn-xs del" type="button" onclick="deleteMovementSession(${Number(x.id)})">✕ Delete</button></span></div>`).join('')}</div></details></div>`;}).join(''):'<div class="empty">No movement sessions tracked yet. Use Track Movement to start your first walk or run.</div>';
+}
 
 /* ---------- Mobile: Workspace menu auto-hides into a drawer ---------- */
 (function(){
